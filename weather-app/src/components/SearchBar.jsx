@@ -1,30 +1,25 @@
 import { useState } from "react";
 
-function SearchBar({ onSearch }) {
+function SearchBar({ onSearch , loading }) {
   const [city, setCity] = useState("");
 
-  const handleSearch = () => {
+  const submit = () => {
     if (!city.trim()) return;
-    onSearch(city);
-    setCity("");
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
-      handleSearch();
-    }
+    onSearch(city.trim());
   };
 
   return (
-    <div className="search-bar">
+    <div className="search">
       <input
-        type="text"
-        placeholder="Enter city name"
         value={city}
         onChange={(e) => setCity(e.target.value)}
-        onKeyDown={handleKeyDown}
+        placeholder="Enter city name"
+        onKeyDown={(e) => e.key === "Enter" && submit()}
+        disabled={loading}
       />
-      <button onClick={handleSearch}>Search</button>
+      <button onClick={submit} disabled={loading}>
+        {loading ? "Loading..." : "Search"}
+      </button>
     </div>
   );
 }
